@@ -1,3 +1,4 @@
+
 <?php
 require_once '../app/core/Database.php';
 require_once '../app/core/auth.php';
