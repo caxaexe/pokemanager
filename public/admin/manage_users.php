@@ -6,7 +6,6 @@ $controller->users();
 
 session_start();
 
-// Проверка авторизации и роли администратора
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     header("Location: login.php");
     exit;
@@ -17,7 +16,6 @@ require_once '../../app/core/Database.php';
 $errors = [];
 $success = [];
 
-// Создание нового пользователя
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_user'])) {
     $username = trim($_POST['username']);
     $email = trim($_POST['email']);
@@ -29,14 +27,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_user'])) {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = "Некорректный email.";
     } else {
-        // Проверка на существование пользователя
         $db = Database::connect();
         $stmt = $db->prepare("SELECT id FROM users WHERE username = :username OR email = :email");
         $stmt->execute(['username' => $username, 'email' => $email]);
         if ($stmt->fetch()) {
             $errors[] = "Пользователь с таким логином или email уже существует.";
         } else {
-            // Хеширование пароля и создание нового пользователя
             $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
             $stmt = $db->prepare("INSERT INTO users (username, email, password, role) VALUES (:username, :email, :password, :role)");
             $stmt->execute([
@@ -50,7 +46,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_user'])) {
     }
 }
 
-// Получение всех пользователей
 $db = Database::connect();
 $stmt = $db->prepare("SELECT id, username, email, role FROM users");
 $stmt->execute();

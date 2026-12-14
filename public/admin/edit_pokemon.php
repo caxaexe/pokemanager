@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-// Проверка авторизации и роли администратора
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     header("Location: login.php");
     exit;
@@ -15,7 +14,6 @@ $success = [];
 if (isset($_GET['id'])) {
     $pokemonId = (int)$_GET['id'];
     
-    // Получаем текущие данные покемона из базы
     $db = Database::connect();
     $stmt = $db->prepare("SELECT id, name, type, level FROM pokemons WHERE id = :id");
     $stmt->execute(['id' => $pokemonId]);
@@ -26,7 +24,6 @@ if (isset($_GET['id'])) {
         exit;
     }
 
-    // Обработка формы редактирования
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit_pokemon'])) {
         $name = trim($_POST['name']);
         $type = trim($_POST['type']);
@@ -35,7 +32,6 @@ if (isset($_GET['id'])) {
         if (empty($name) || empty($type) || $level <= 0) {
             $errors[] = "Все поля обязательны для заполнения и уровень должен быть больше 0.";
         } else {
-            // Обновление данных покемона
             $stmt = $db->prepare("UPDATE pokemons SET name = :name, type = :type, level = :level WHERE id = :id");
             $stmt->execute([
                 'name' => $name,

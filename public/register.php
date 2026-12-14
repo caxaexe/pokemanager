@@ -9,7 +9,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
     $confirm = $_POST['confirm'] ?? '';
 
-    // Простейшая валидация
     if (empty($username) || empty($email) || empty($password) || empty($confirm)) {
         $errors[] = "Пожалуйста, заполните все поля.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -18,7 +17,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = "Пароли не совпадают.";
     }
 
-    // Проверка уникальности пользователя
     if (empty($errors)) {
         $db = Database::connect();
 
@@ -29,7 +27,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // Регистрация
     if (empty($errors)) {
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 

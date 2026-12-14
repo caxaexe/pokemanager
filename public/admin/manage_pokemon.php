@@ -6,7 +6,6 @@ $controller->index(); // список покемонов
 
 session_start();
 
-// Проверка авторизации и роли администратора
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     header("Location: login.php");
     exit;
@@ -17,10 +16,8 @@ require_once '../../app/core/Database.php';
 $errors = [];
 $success = [];
 
-// Переменные для поиска
 $searchName = $searchType = $searchLevel = $searchGeneration = '';
 
-// Получение значений поисковых параметров из формы
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $searchName = isset($_GET['name']) ? trim($_GET['name']) : '';
     $searchType = isset($_GET['type']) ? trim($_GET['type']) : '';
@@ -28,11 +25,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $searchGeneration = isset($_GET['generation']) ? (int)$_GET['generation'] : '';
 }
 
-// Параметры сортировки
 $sortColumn = isset($_GET['sort_column']) ? $_GET['sort_column'] : 'name'; // по умолчанию сортировка по имени
 $sortOrder = isset($_GET['sort_order']) && $_GET['sort_order'] === 'desc' ? 'desc' : 'asc'; // по умолчанию сортировка по возрастанию
 
-// Создание нового покемона
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_pokemon'])) {
     $name = trim($_POST['name']);
     $type = trim($_POST['type']);
@@ -42,7 +37,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_pokemon'])) {
     if (empty($name) || empty($type) || $level <= 0 || $generation <= 0) {
         $errors[] = "Все поля обязательны для заполнения, а уровень и поколение должны быть больше 0.";
     } else {
-        // Добавление покемона в базу данных
         $db = Database::connect();
         $stmt = $db->prepare("INSERT INTO pokemons (name, type, level, generation) VALUES (:name, :type, :level, :generation)");
         $stmt->execute([
@@ -55,7 +49,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_pokemon'])) {
     }
 }
 
-// Получение покемонов по заданным критериям поиска и сортировке
 $db = Database::connect();
 $sql = "SELECT id, name, type, level, generation FROM pokemons WHERE 1=1";
 
@@ -81,7 +74,6 @@ if ($searchGeneration > 0) {
     $params['generation'] = $searchGeneration;
 }
 
-// Добавляем сортировку
 $sql .= " ORDER BY " . $sortColumn . " " . $sortOrder;
 
 $stmt = $db->prepare($sql);
