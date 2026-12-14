@@ -7,7 +7,6 @@ class Database {
     private static $password = '';
     private static $conn = null;
 
-    // Подключение к базе данных (одиночный экземпляр)
     public static function connect() {
         if (self::$conn === null) {
             try {
@@ -24,7 +23,6 @@ class Database {
         return self::$conn;
     }
 
-    // Отключение от базы (по желанию)
     public static function disconnect() {
         self::$conn = null;
     }

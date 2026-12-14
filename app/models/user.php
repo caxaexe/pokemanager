@@ -7,7 +7,6 @@ class User {
         $this->db = $db;
     }
 
-    // Регистрация нового пользователя
     public function register($username, $email, $password) {
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
         
@@ -16,7 +15,6 @@ class User {
         return $stmt->execute([$username, $email, $hashedPassword]);
     }
 
-    // Проверка существования пользователя
     public function userExists($username) {
         $query = "SELECT * FROM users WHERE username = ?";
         $stmt = $this->db->prepare($query);
@@ -24,7 +22,6 @@ class User {
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    // Авторизация пользователя
     public function authenticate($username, $password) {
         $query = "SELECT * FROM users WHERE username = ?";
         $stmt = $this->db->prepare($query);
@@ -37,14 +34,12 @@ class User {
         return false;
     }
 
-    // Получение всех пользователей
     public function getAllUsers() {
         $query = "SELECT * FROM users";
         $stmt = $this->db->query($query);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Получение пользователя по ID
     public function getUserById($userId) {
         $query = "SELECT * FROM users WHERE id = ?";
         $stmt = $this->db->prepare($query);
@@ -52,7 +47,6 @@ class User {
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    // Обновление данных пользователя
     public function updateUser($userId, $username, $email, $password) {
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
         $query = "UPDATE users SET username = ?, email = ?, password = ? WHERE id = ?";
@@ -60,7 +54,6 @@ class User {
         return $stmt->execute([$username, $email, $hashedPassword, $userId]);
     }
 
-    // Удаление пользователя
     public function deleteUser($userId) {
         $query = "DELETE FROM users WHERE id = ?";
         $stmt = $this->db->prepare($query);

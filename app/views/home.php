@@ -4,7 +4,6 @@
     <h1>Добро пожаловать в PokeManager!</h1>
     <p>Изучайте доступных покемонов:</p>
 
-    <!-- Форма поиска и фильтрации -->
     <form method="GET" class="search-form">
         <input type="text" name="search" placeholder="Поиск по имени..." value="<?= isset($_GET['search']) ? htmlspecialchars($_GET['search']) : '' ?>">
 
@@ -21,7 +20,7 @@
 
         <select name="generation">
             <option value="">Все поколения</option>
-            <?php for ($i = 1; $i <= 9; $i++): // заменишь диапазон под нужное кол-во поколений ?>
+            <?php for ($i = 1; $i <= 9; $i++): ?>
                 <option value="<?= $i ?>" <?= (isset($_GET['generation']) && $_GET['generation'] == $i) ? 'selected' : '' ?>>
                     Поколение <?= $i ?>
                 </option>
